@@ -1,0 +1,5 @@
+{
+  "name": "Receipt Scanner",
+  "description": "Scan and parse bills and receipts into structured text using Gemini AI.",
+  "requestFramePermissions": []
+}

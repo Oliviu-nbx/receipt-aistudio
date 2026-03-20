@@ -1,0 +1,225 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // Collection: users
+    // Document ID: {userId}
+    // Fields:
+    //   - uid: string (required)
+    //   - email: string (required)
+    //   - name: string (required)
+    //   - role: string (required, 'owner', 'manager', or 'employee')
+    //   - companyId: string (required)
+    //   - createdAt: string (required, ISO 8601 date string)
+    //
+    // Collection: companies
+    // Document ID: {companyId}
+    // Fields:
+    //   - id: string (required)
+    //   - name: string (required)
+    //   - ownerId: string (required)
+    //   - country: string (required)
+    //   - taxRate: number (required)
+    //   - language: string (required)
+    //   - createdAt: string (required, ISO 8601 date string)
+    //
+    // Collection: invitations
+    // Document ID: {invitationId}
+    // Fields:
+    //   - id: string (required)
+    //   - email: string (required)
+    //   - companyId: string (required)
+    //   - role: string (required, 'employee' or 'manager')
+    //   - invitedBy: string (required)
+    //   - createdAt: string (required, ISO 8601 date string)
+    //
+    // Collection: receipts
+    // Document ID: {receiptId}
+    // Fields:
+    //   - id: string (required)
+    //   - companyId: string (required)
+    //   - employeeId: string (required)
+    //   - employeeName: string (required)
+    //   - merchant: string (optional)
+    //   - date: string (optional)
+    //   - category: string (optional)
+    //   - total: number (optional)
+    //   - summary: string (optional)
+    //   - items: list (optional)
+    //   - status: string (required, 'pending', 'processing', 'done', 'error')
+    //   - createdAt: string (required, ISO 8601 date string)
+    //
+    // ===============================================================
+
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+    
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+    
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+    
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+    
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+    
+    function isValidEmail(email) {
+      return email is string && email.matches("^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$");
+    }
+    
+    function isValidDateString(dateStr) {
+      return dateStr is string && dateStr.matches("^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}.*Z?$");
+    }
+
+    function getUserData() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    // ===============================================================
+    // Domain Validators
+    // ===============================================================
+
+    function isValidUser(data) {
+      return hasOnlyAllowedFields(['uid', 'email', 'name', 'role', 'companyId', 'monthlyBudget', 'createdAt']) &&
+             hasRequiredFields(['uid', 'email', 'name', 'role', 'companyId', 'createdAt']) &&
+             data.uid is string && data.uid.size() > 0 && data.uid.size() < 100 &&
+             isValidEmail(data.email) &&
+             data.name is string && data.name.size() > 0 && data.name.size() < 100 &&
+             data.role in ['owner', 'employee', 'manager'] &&
+             data.companyId is string && data.companyId.size() > 0 && data.companyId.size() < 100 &&
+             (!('monthlyBudget' in data) || data.monthlyBudget is number) &&
+             isValidDateString(data.createdAt);
+    }
+
+    function isValidCompany(data) {
+      return hasOnlyAllowedFields(['id', 'name', 'ownerId', 'country', 'taxRate', 'language', 'customCategories', 'mileageRate', 'createdAt']) &&
+             hasRequiredFields(['id', 'name', 'ownerId', 'country', 'taxRate', 'language', 'createdAt']) &&
+             data.id is string && data.id.size() > 0 && data.id.size() < 100 &&
+             data.name is string && data.name.size() > 0 && data.name.size() < 100 &&
+             data.ownerId is string && data.ownerId.size() > 0 && data.ownerId.size() < 100 &&
+             data.country is string && data.country.size() > 0 && data.country.size() < 100 &&
+             data.taxRate is number && data.taxRate >= 0 &&
+             data.language is string && data.language.size() > 0 && data.language.size() < 100 &&
+             (!('customCategories' in data) || (data.customCategories is list && data.customCategories.size() < 100)) &&
+             (!('mileageRate' in data) || data.mileageRate is number) &&
+             isValidDateString(data.createdAt);
+    }
+
+    function isValidInvitation(data) {
+      return hasOnlyAllowedFields(['id', 'email', 'companyId', 'role', 'invitedBy', 'createdAt']) &&
+             hasRequiredFields(['id', 'email', 'companyId', 'role', 'invitedBy', 'createdAt']) &&
+             data.id is string && data.id.size() > 0 && data.id.size() < 100 &&
+             isValidEmail(data.email) &&
+             data.companyId is string && data.companyId.size() > 0 && data.companyId.size() < 100 &&
+             data.role in ['employee', 'manager'] &&
+             data.invitedBy is string && data.invitedBy.size() > 0 && data.invitedBy.size() < 100 &&
+             isValidDateString(data.createdAt);
+    }
+
+    function isValidReceipt(data) {
+      return hasOnlyAllowedFields(['id', 'companyId', 'employeeId', 'employeeName', 'merchant', 'date', 'category', 'total', 'tax', 'summary', 'items', 'status', 'approvalStatus', 'type', 'distance', 'createdAt']) &&
+             hasRequiredFields(['id', 'companyId', 'employeeId', 'employeeName', 'status', 'createdAt']) &&
+             data.id is string && data.id.size() > 0 && data.id.size() < 100 &&
+             data.companyId is string && data.companyId.size() > 0 && data.companyId.size() < 100 &&
+             data.employeeId is string && data.employeeId.size() > 0 && data.employeeId.size() < 100 &&
+             data.employeeName is string && data.employeeName.size() > 0 && data.employeeName.size() < 100 &&
+             (!('merchant' in data) || (data.merchant is string && data.merchant.size() < 200)) &&
+             (!('date' in data) || (data.date is string && data.date.size() < 50)) &&
+             (!('category' in data) || (data.category is string && data.category.size() < 100)) &&
+             (!('total' in data) || data.total is number) &&
+             (!('tax' in data) || (data.tax is string && data.tax.size() < 50)) &&
+             (!('summary' in data) || (data.summary is string && data.summary.size() < 2000)) &&
+             (!('items' in data) || (data.items is list && data.items.size() < 200)) &&
+             (!('approvalStatus' in data) || (data.approvalStatus is string && data.approvalStatus in ['unsubmitted', 'pending', 'approved', 'rejected'])) &&
+             (!('type' in data) || (data.type is string && data.type in ['receipt', 'mileage', 'manual'])) &&
+             (!('distance' in data) || data.distance is number) &&
+             data.status in ['pending', 'processing', 'done', 'error'] &&
+             isValidDateString(data.createdAt);
+    }
+
+    // ===============================================================
+    // Rules
+    // ===============================================================
+
+    match /users/{userId} {
+      // Users can read their own profile, or owners/managers can read profiles of employees in their company
+      allow read: if isOwner(userId) || 
+                     (isAuthenticated() && getUserData().role in ['owner', 'manager'] && getUserData().companyId == resource.data.companyId);
+      
+      // Anyone authenticated can create their own profile (role/companyId must be validated by business logic, but we allow it here for initial setup)
+      allow create: if isOwner(userId) && isValidUser(request.resource.data) && request.resource.data.uid == request.auth.uid;
+      
+      // Users can update their own profile (except role/budget), owners can update any profile in their company
+      allow update: if isAuthenticated() && isValidUser(request.resource.data) && 
+                       areImmutableFieldsUnchanged(['companyId', 'createdAt', 'uid']) &&
+                       (
+                         (isOwner(userId) && areImmutableFieldsUnchanged(['role', 'monthlyBudget'])) ||
+                         (getUserData().role == 'owner' && getUserData().companyId == resource.data.companyId)
+                       );
+    }
+
+    match /companies/{companyId} {
+      // Users can read their own company
+      allow read: if isAuthenticated() && getUserData().companyId == companyId;
+      
+      // Any authenticated user can create a company (they become the owner)
+      allow create: if isAuthenticated() && isValidCompany(request.resource.data) && request.resource.data.ownerId == request.auth.uid;
+      
+      // Only the owner can update the company
+      allow update: if isAuthenticated() && resource.data.ownerId == request.auth.uid && isValidCompany(request.resource.data) && areImmutableFieldsUnchanged(['ownerId', 'createdAt', 'id']);
+    }
+
+    match /invitations/{invitationId} {
+      // Users can read invitations sent to their email, or owners/managers can read invitations for their company
+      allow read: if isAuthenticated() && (request.auth.token.email == resource.data.email || 
+                     (getUserData().role in ['owner', 'manager'] && getUserData().companyId == resource.data.companyId));
+      
+      // Only owners/managers can create invitations for their company
+      allow create: if isAuthenticated() && getUserData().role in ['owner', 'manager'] && 
+                       request.resource.data.companyId == getUserData().companyId && 
+                       request.resource.data.invitedBy == request.auth.uid &&
+                       isValidInvitation(request.resource.data);
+      
+      // Users can delete invitations sent to them (accept/reject), or owners/managers can delete invitations they sent
+      allow delete: if isAuthenticated() && (request.auth.token.email == resource.data.email || 
+                     (getUserData().role in ['owner', 'manager'] && getUserData().companyId == resource.data.companyId));
+    }
+
+    match /receipts/{receiptId} {
+      // Employees can read their own receipts, owners/managers can read all receipts in their company
+      allow read: if isAuthenticated() && getUserData().companyId == resource.data.companyId && 
+                     (getUserData().role in ['owner', 'manager'] || resource.data.employeeId == request.auth.uid);
+      
+      // Employees can create receipts for their company
+      allow create: if isAuthenticated() && request.resource.data.employeeId == request.auth.uid && 
+                       request.resource.data.companyId == getUserData().companyId && 
+                       isValidReceipt(request.resource.data);
+      
+      // Employees can update their own receipts, owners/managers can update any receipt in their company
+      allow update: if isAuthenticated() && getUserData().companyId == resource.data.companyId && 
+                       (getUserData().role in ['owner', 'manager'] || resource.data.employeeId == request.auth.uid) && 
+                       isValidReceipt(request.resource.data) && 
+                       areImmutableFieldsUnchanged(['id', 'companyId', 'employeeId', 'createdAt']);
+                       
+      // Employees can delete their own receipts, owners/managers can delete any receipt in their company
+      allow delete: if isAuthenticated() && getUserData().companyId == resource.data.companyId && 
+                       (getUserData().role in ['owner', 'manager'] || resource.data.employeeId == request.auth.uid);
+    }
+  }
+}
