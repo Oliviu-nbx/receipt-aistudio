@@ -49,21 +49,21 @@ export function MileageModal({ isOpen, onClose, onSubmit, mileageRate, currencyS
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+      <div className="glass-scrim fixed inset-0 z-50 flex items-center justify-center p-4">
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.95 }}
-          className="bg-white dark:bg-gray-900 rounded-2xl shadow-xl w-full max-w-md overflow-hidden border border-gray-200 dark:border-gray-800"
+          className="glass-modal rounded-[30px] w-full max-w-md overflow-hidden"
         >
-          <div className="flex items-center justify-between p-6 border-b border-gray-100 dark:border-gray-800">
-            <h2 className="text-xl font-bold text-gray-900 dark:text-white flex items-center gap-2">
+          <div className="flex items-center justify-between p-6 border-b border-white/30 dark:border-white/10">
+            <h2 className="text-xl font-headline font-bold text-gray-900 dark:text-white flex items-center gap-2">
               <Navigation className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
               Mileage Tracking
             </h2>
             <button
               onClick={onClose}
-              className="p-2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+              className="glass-icon-button text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
             >
               <X className="w-5 h-5" />
             </button>
@@ -78,7 +78,7 @@ export function MileageModal({ isOpen, onClose, onSubmit, mileageRate, currencyS
                   required
                   value={date}
                   onChange={(e) => setDate(e.target.value)}
-                  className="w-full px-4 py-2 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500"
+                  className="glass-input px-4 py-2"
                 />
               </div>
               <div className="flex-1">
@@ -89,7 +89,7 @@ export function MileageModal({ isOpen, onClose, onSubmit, mileageRate, currencyS
                   required
                   value={distance}
                   onChange={(e) => setDistance(e.target.value)}
-                  className="w-full px-4 py-2 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500"
+                  className="glass-input px-4 py-2"
                   placeholder="0.0"
                 />
               </div>
@@ -102,7 +102,7 @@ export function MileageModal({ isOpen, onClose, onSubmit, mileageRate, currencyS
                 required
                 value={origin}
                 onChange={(e) => setOrigin(e.target.value)}
-                className="w-full px-4 py-2 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500"
+                className="glass-input px-4 py-2"
                 placeholder="e.g. Office"
               />
             </div>
@@ -114,7 +114,7 @@ export function MileageModal({ isOpen, onClose, onSubmit, mileageRate, currencyS
                 required
                 value={destination}
                 onChange={(e) => setDestination(e.target.value)}
-                className="w-full px-4 py-2 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500"
+                className="glass-input px-4 py-2"
                 placeholder="e.g. Client Site"
               />
             </div>
@@ -125,12 +125,12 @@ export function MileageModal({ isOpen, onClose, onSubmit, mileageRate, currencyS
                 type="text"
                 value={purpose}
                 onChange={(e) => setPurpose(e.target.value)}
-                className="w-full px-4 py-2 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500"
+                className="glass-input px-4 py-2"
                 placeholder="e.g. Client meeting"
               />
             </div>
 
-            <div className="bg-indigo-50 dark:bg-indigo-900/20 p-4 rounded-xl flex justify-between items-center border border-indigo-100 dark:border-indigo-900/50">
+            <div className="glass-panel-soft p-4 rounded-[24px] flex justify-between items-center border border-primary/10">
               <span className="text-sm font-medium text-indigo-900 dark:text-indigo-300">Reimbursement ({currencySymbol}{mileageRate}/unit)</span>
               <span className="text-xl font-bold text-indigo-700 dark:text-indigo-400">{currencySymbol}{total.toFixed(2)}</span>
             </div>
@@ -138,7 +138,7 @@ export function MileageModal({ isOpen, onClose, onSubmit, mileageRate, currencyS
             <div className="pt-2">
               <button
                 type="submit"
-                className="w-full flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-3 rounded-xl font-medium transition-colors"
+                className="glass-button-primary w-full px-4 py-3"
               >
                 <Save className="w-5 h-5" /> Save Mileage
               </button>

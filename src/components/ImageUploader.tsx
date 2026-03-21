@@ -33,7 +33,7 @@ export function ImageUploader({ onImageSelect, className }: ImageUploaderProps) 
       <motion.button
         whileTap={{ scale: 0.95 }}
         onClick={() => document.getElementById('camera-upload')?.click()}
-        className="flex items-center gap-3 bg-indigo-600 text-white px-6 py-4 rounded-full shadow-xl shadow-indigo-600/30 font-semibold transition-transform"
+        className="glass-button-primary glass-fab flex items-center gap-3 px-6 py-4 font-semibold transition-transform"
       >
         <Camera className="w-6 h-6" />
         <span className="text-lg">{t('dashboard.scanReceipt')}</span>

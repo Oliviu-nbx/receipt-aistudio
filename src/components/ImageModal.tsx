@@ -66,20 +66,20 @@ export function ImageModal({ isOpen, onClose, imageUrl }: ImageModalProps) {
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
-        className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 backdrop-blur-sm"
+        className="glass-scrim fixed inset-0 z-50 flex items-center justify-center"
         onClick={onClose}
       >
-        <div className="absolute top-4 right-4 flex gap-4 z-50">
-          <button onClick={(e) => { e.stopPropagation(); handleZoomOut(); }} className="p-2 bg-white/10 hover:bg-white/20 rounded-full text-white transition-colors">
+        <div className="absolute top-4 right-4 flex gap-3 z-50">
+          <button onClick={(e) => { e.stopPropagation(); handleZoomOut(); }} className="glass-icon-button text-white border-white/15 bg-white/10">
             <ZoomOut className="w-6 h-6" />
           </button>
-          <button onClick={(e) => { e.stopPropagation(); handleZoomIn(); }} className="p-2 bg-white/10 hover:bg-white/20 rounded-full text-white transition-colors">
+          <button onClick={(e) => { e.stopPropagation(); handleZoomIn(); }} className="glass-icon-button text-white border-white/15 bg-white/10">
             <ZoomIn className="w-6 h-6" />
           </button>
-          <button onClick={(e) => { e.stopPropagation(); handleRotate(); }} className="p-2 bg-white/10 hover:bg-white/20 rounded-full text-white transition-colors">
+          <button onClick={(e) => { e.stopPropagation(); handleRotate(); }} className="glass-icon-button text-white border-white/15 bg-white/10">
             <RotateCw className="w-6 h-6" />
           </button>
-          <button onClick={onClose} className="p-2 bg-white/10 hover:bg-white/20 rounded-full text-white transition-colors">
+          <button onClick={onClose} className="glass-icon-button text-white border-white/15 bg-white/10">
             <X className="w-6 h-6" />
           </button>
         </div>

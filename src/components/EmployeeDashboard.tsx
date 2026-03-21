@@ -224,11 +224,11 @@ export function EmployeeDashboard({ user, userData }: EmployeeDashboardProps) {
   const selectedReceipt = receipts.find(r => r.id === selectedReceiptId);
 
   return (
-    <div className="min-h-screen bg-surface text-on-surface font-body pb-safe transition-colors">
-      <header className="fixed top-0 w-full flex items-center justify-between px-6 py-4 bg-surface/80 dark:bg-slate-950/80 backdrop-blur-xl z-50 shadow-sm shadow-indigo-900/5 pt-safe">
+    <div className="liquid-screen min-h-screen text-on-surface font-body pb-safe transition-colors">
+      <header className="glass-toolbar fixed top-4 inset-x-4 max-w-3xl mx-auto flex items-center justify-between px-5 py-3 rounded-[30px] z-50 pt-safe">
         <div className="flex items-center gap-3">
           {isDetailView ? (
-            <button onClick={() => setSelectedReceiptId(null)} className="flex items-center justify-center p-2 text-primary hover:bg-primary/10 transition-colors rounded-full active:scale-95 duration-150 -ml-2">
+            <button onClick={() => setSelectedReceiptId(null)} className="glass-icon-button -ml-1 text-primary">
               <span className="material-symbols-outlined">arrow_back</span>
             </button>
           ) : (
@@ -241,35 +241,35 @@ export function EmployeeDashboard({ user, userData }: EmployeeDashboardProps) {
         <div className="flex items-center gap-4">
           {!isDetailView && (
             <>
-              <button onClick={() => setIsSettingsOpen(true)} className="material-symbols-outlined text-secondary hover:bg-primary/10 p-2 rounded-full transition-colors cursor-pointer">
+              <button onClick={() => setIsSettingsOpen(true)} className="glass-icon-button material-symbols-outlined text-secondary cursor-pointer">
                 settings
               </button>
-              <button onClick={() => auth.signOut()} className="font-medium text-sm text-primary hover:bg-primary/10 px-3 py-1 rounded-lg transition-colors active:scale-95 duration-150">
+              <button onClick={() => auth.signOut()} className="glass-button px-4 py-2 text-sm text-primary">
                 Logout
               </button>
             </>
           )}
           {isDetailView && selectedReceipt && (
-            <button onClick={(e) => removeReceipt(selectedReceipt.id, e)} className="flex items-center justify-center p-2 text-error hover:bg-error/10 transition-colors rounded-full active:scale-95 duration-150">
+            <button onClick={(e) => removeReceipt(selectedReceipt.id, e)} className="glass-icon-button text-error">
               <span className="material-symbols-outlined">delete</span>
             </button>
           )}
         </div>
       </header>
 
-      <main className="pt-24 px-6 max-w-2xl mx-auto space-y-10 pb-32">
+      <main className="relative z-10 pt-32 px-4 sm:px-6 max-w-3xl mx-auto space-y-10 pb-32">
         {!isDetailView ? (
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-10">
             {/* Hero Summary Section */}
-            <section className="relative">
+            <section className="glass-panel-strong rounded-[32px] p-7 sm:p-8 relative">
               <div className="space-y-2">
-                <p className="text-xs uppercase tracking-widest font-bold text-secondary opacity-70">Architecture Dashboard</p>
+                <p className="glass-kicker">Expense Lens</p>
                 <h2 className="text-4xl font-headline font-extrabold text-primary leading-tight">Current Portfolio<br/>Expenditure</h2>
               </div>
               
               {/* Overlapping Budget Card */}
               {budgetLimit > 0 && (
-                <div className="mt-8 bg-surface-container-lowest rounded-xl p-6 shadow-sm shadow-indigo-900/5 border-l-4 border-primary">
+                <div className="glass-panel mt-8 rounded-[28px] p-6 border-l-4 border-primary">
                   <div className="flex justify-between items-end mb-4">
                     <div>
                       <h3 className="text-[10px] font-label uppercase tracking-widest font-bold text-secondary">Monthly Budget</h3>
@@ -284,9 +284,9 @@ export function EmployeeDashboard({ user, userData }: EmployeeDashboardProps) {
                     </div>
                   </div>
                   {/* Progress Bar */}
-                  <div className="w-full bg-secondary-container h-3 rounded-full overflow-hidden">
+                  <div className="glass-progress-track w-full h-3">
                     <div 
-                      className={`h-full rounded-full transition-all duration-500 ${isOverBudget ? 'bg-error' : isNearBudget ? 'bg-tertiary' : 'bg-gradient-to-r from-primary to-primary-fixed-dim'}`}
+                      className={`glass-progress-fill h-full transition-all duration-500 ${isOverBudget ? '!bg-error' : isNearBudget ? '!bg-tertiary' : ''}`}
                       style={{ width: `${budgetPercentage}%` }}
                     ></div>
                   </div>
@@ -296,14 +296,14 @@ export function EmployeeDashboard({ user, userData }: EmployeeDashboardProps) {
 
             {/* Insights Bento Grid */}
             <section className="grid grid-cols-2 gap-4">
-              <div className="bg-surface-container-low p-5 rounded-lg">
+              <div className="glass-panel-soft p-5 rounded-[24px]">
                 <span className="material-symbols-outlined text-tertiary mb-2">insights</span>
                 <p className="text-xs font-bold text-secondary uppercase tracking-tighter">Avg Daily</p>
                 <p className="text-xl font-headline font-bold text-on-surface">
                   {currencySymbol}{(currentMonthExpenses / Math.max(1, new Date().getDate())).toFixed(2)}
                 </p>
               </div>
-              <div className="bg-surface-container-low p-5 rounded-lg">
+              <div className="glass-panel-soft p-5 rounded-[24px]">
                 <span className="material-symbols-outlined text-primary mb-2">distance</span>
                 <p className="text-xs font-bold text-secondary uppercase tracking-tighter">Receipts</p>
                 <p className="text-xl font-headline font-bold text-on-surface">{receipts.length}</p>
@@ -317,8 +317,8 @@ export function EmployeeDashboard({ user, userData }: EmployeeDashboardProps) {
               </div>
               
               {receipts.length === 0 ? (
-                <div className="flex flex-col items-center justify-center py-12 text-center space-y-4">
-                  <div className="w-16 h-16 bg-surface-container-low rounded-full flex items-center justify-center">
+                <div className="glass-empty-state flex flex-col items-center justify-center py-12 text-center space-y-4 rounded-[28px] px-6">
+                  <div className="w-16 h-16 glass-panel-soft rounded-full flex items-center justify-center">
                     <span className="material-symbols-outlined text-3xl text-primary">receipt_long</span>
                   </div>
                   <div>
@@ -332,10 +332,10 @@ export function EmployeeDashboard({ user, userData }: EmployeeDashboardProps) {
                     <div
                       key={receipt.id}
                       onClick={() => setSelectedReceiptId(receipt.id)}
-                      className="bg-surface-container-lowest p-5 rounded-lg shadow-sm shadow-indigo-950/5 flex items-center justify-between group hover:bg-surface-container-low transition-colors cursor-pointer"
+                      className="glass-list-item p-5 rounded-[24px] flex items-center justify-between group cursor-pointer"
                     >
                       <div className="flex items-center gap-4">
-                        <div className="w-12 h-12 rounded-full bg-surface-container-low flex items-center justify-center text-primary">
+                        <div className="w-12 h-12 rounded-full glass-panel-soft flex items-center justify-center text-primary shadow-none">
                           {receipt.status === 'processing' ? (
                             <Loader2 className="w-6 h-6 animate-spin" />
                           ) : receipt.status === 'error' ? (
@@ -381,14 +381,14 @@ export function EmployeeDashboard({ user, userData }: EmployeeDashboardProps) {
         ) : (
           <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} className="space-y-6">
             {selectedReceipt?.status === 'processing' && (
-              <div className="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant/20 p-12 flex flex-col items-center justify-center text-center">
+              <div className="glass-panel rounded-[28px] p-12 flex flex-col items-center justify-center text-center">
                 <Loader2 className="w-8 h-8 text-primary animate-spin mb-4" />
                 <h3 className="text-lg font-headline font-medium text-on-surface">{t('dashboard.analyzing')}</h3>
               </div>
             )}
             
             {selectedReceipt?.status === 'error' && (
-              <div className="bg-error-container text-on-error-container border border-error/20 rounded-xl p-8 text-center">
+              <div className="glass-alert glass-alert-danger p-8 text-center">
                 <span className="material-symbols-outlined text-5xl mb-4">error</span>
                 <h3 className="text-lg font-headline font-medium">{t('dashboard.analysisFailed')}</h3>
                 <p className="mt-2 opacity-90">{selectedReceipt.error}</p>
@@ -398,7 +398,7 @@ export function EmployeeDashboard({ user, userData }: EmployeeDashboardProps) {
             {selectedReceipt?.status === 'done' && selectedReceipt.data && (
               <div className="space-y-6">
                 {selectedReceipt.approvalStatus === 'rejected' && (
-                  <div className="bg-error-container text-on-error-container p-4 rounded-lg flex items-start gap-3 shadow-sm">
+                  <div className="glass-alert glass-alert-danger p-4 rounded-[24px] flex items-start gap-3">
                     <span className="material-symbols-outlined shrink-0" style={{ fontVariationSettings: "'FILL' 1" }}>error</span>
                     <div className="flex flex-col">
                       <p className="font-bold text-sm font-headline">Rejected</p>
@@ -409,14 +409,14 @@ export function EmployeeDashboard({ user, userData }: EmployeeDashboardProps) {
                 
                 {selectedReceipt.preview && (
                   <section className="w-full">
-                    <div className="bg-surface-container-lowest rounded-xl p-4 shadow-sm overflow-hidden group">
-                      <div className="relative aspect-[3/4] w-full bg-surface-container-low rounded-lg overflow-hidden border-2 border-dashed border-outline-variant/30 cursor-pointer" onClick={() => setIsImageModalOpen(true)}>
+                    <div className="glass-image-frame rounded-[28px] p-4 overflow-hidden group">
+                      <div className="relative aspect-[3/4] w-full glass-panel-soft rounded-[24px] overflow-hidden border-2 border-dashed border-outline-variant/30 cursor-pointer" onClick={() => setIsImageModalOpen(true)}>
                         <img 
                           src={selectedReceipt.preview} 
                           alt="Receipt" 
                           className="w-full h-full object-cover"
                         />
-                        <div className="absolute bottom-4 right-4 bg-surface-bright/90 backdrop-blur-md px-3 py-1.5 rounded-full shadow-lg flex items-center gap-2">
+                        <div className="glass-chip absolute bottom-4 right-4 px-3 py-1.5 shadow-lg flex items-center gap-2">
                           <span className="material-symbols-outlined text-sm">zoom_in</span>
                           <span className="text-[10px] font-bold uppercase tracking-wider text-primary">View Scanned Copy</span>
                         </div>
@@ -432,10 +432,10 @@ export function EmployeeDashboard({ user, userData }: EmployeeDashboardProps) {
                 />
                 
                 {(selectedReceipt.approvalStatus === 'unsubmitted' || selectedReceipt.approvalStatus === 'rejected') && (
-                  <div className="fixed bottom-0 left-0 w-full bg-surface/80 backdrop-blur-2xl px-6 pb-8 pt-4 flex flex-col md:flex-row gap-4 md:justify-end border-t border-transparent z-[60]">
+                  <div className="glass-floating-bar fixed bottom-0 left-0 w-full px-6 pb-8 pt-4 flex flex-col md:flex-row gap-4 md:justify-end border-t border-white/20 z-[60]">
                     <button
                       onClick={() => submitReceipt(selectedReceipt.id)}
-                      className="w-full md:w-auto px-8 py-3.5 bg-gradient-to-br from-primary to-primary-container text-on-primary font-bold rounded-xl shadow-lg shadow-primary/20 hover:opacity-90 transition-all active:scale-95 duration-150 flex items-center justify-center gap-2"
+                      className="glass-button-primary w-full md:w-auto px-8 py-3.5"
                     >
                       <span className="material-symbols-outlined" style={{ fontVariationSettings: "'FILL' 1" }}>send</span>
                       {t('dashboard.submitForApproval')}
@@ -460,20 +460,20 @@ export function EmployeeDashboard({ user, userData }: EmployeeDashboardProps) {
                   className="flex flex-col gap-3 mb-4 pointer-events-auto items-end"
                 >
                   <div className="flex items-center gap-3">
-                    <span className="bg-surface-container-lowest px-3 py-1 rounded-lg text-xs font-bold shadow-lg border border-outline-variant/20 text-on-surface">Manual Entry</span>
-                    <button onClick={() => { setIsManualEntryOpen(true); setShowActionMenu(false); }} className="w-10 h-10 rounded-xl bg-surface-container-lowest flex items-center justify-center text-secondary shadow-lg hover:bg-surface-container-low transition-colors">
+                    <span className="glass-chip px-3 py-1 text-xs font-bold text-on-surface">Manual Entry</span>
+                    <button onClick={() => { setIsManualEntryOpen(true); setShowActionMenu(false); }} className="glass-icon-button w-10 h-10 rounded-2xl text-secondary">
                       <span className="material-symbols-outlined">edit_note</span>
                     </button>
                   </div>
                   <div className="flex items-center gap-3">
-                    <span className="bg-surface-container-lowest px-3 py-1 rounded-lg text-xs font-bold shadow-lg border border-outline-variant/20 text-on-surface">Mileage</span>
-                    <button onClick={() => { setIsMileageOpen(true); setShowActionMenu(false); }} className="w-10 h-10 rounded-xl bg-surface-container-lowest flex items-center justify-center text-secondary shadow-lg hover:bg-surface-container-low transition-colors">
+                    <span className="glass-chip px-3 py-1 text-xs font-bold text-on-surface">Mileage</span>
+                    <button onClick={() => { setIsMileageOpen(true); setShowActionMenu(false); }} className="glass-icon-button w-10 h-10 rounded-2xl text-secondary">
                       <span className="material-symbols-outlined">directions_car</span>
                     </button>
                   </div>
                   <div className="flex items-center gap-3">
-                    <span className="bg-surface-container-lowest px-3 py-1 rounded-lg text-xs font-bold shadow-lg border border-outline-variant/20 text-on-surface">Scan Receipt</span>
-                    <div className="w-10 h-10 rounded-xl bg-surface-container-lowest flex items-center justify-center text-secondary shadow-lg hover:bg-surface-container-low transition-colors overflow-hidden relative">
+                    <span className="glass-chip px-3 py-1 text-xs font-bold text-on-surface">Scan Receipt</span>
+                    <div className="glass-icon-button w-10 h-10 rounded-2xl text-secondary overflow-hidden relative">
                       <span className="material-symbols-outlined absolute pointer-events-none">center_focus_weak</span>
                       <div className="opacity-0 absolute inset-0 w-full h-full">
                         <ImageUploader onImageSelect={(files) => { handleImageSelect(files); setShowActionMenu(false); }} />
@@ -487,7 +487,7 @@ export function EmployeeDashboard({ user, userData }: EmployeeDashboardProps) {
           
           <button 
             onClick={() => setShowActionMenu(!showActionMenu)}
-            className={`fixed bottom-6 right-6 w-16 h-16 rounded-xl text-on-primary flex items-center justify-center z-[60] backdrop-blur-md active:scale-95 transition-all shadow-2xl shadow-indigo-900/40 pointer-events-auto ${showActionMenu ? 'bg-surface-variant text-on-surface-variant rotate-45' : 'bg-gradient-to-br from-primary to-indigo-700'}`}
+            className={`fixed bottom-6 right-6 w-16 h-16 glass-fab text-on-primary flex items-center justify-center z-[60] active:scale-95 transition-all pointer-events-auto ${showActionMenu ? 'glass-button text-on-surface-variant rotate-45' : 'glass-button-primary'}`}
           >
             <span className="material-symbols-outlined text-3xl font-bold">add</span>
           </button>

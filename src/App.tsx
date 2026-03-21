@@ -52,8 +52,14 @@ export default function App() {
 
   if (!isAuthReady) {
     return (
-      <div className="min-h-screen bg-gray-50 dark:bg-gray-950 flex items-center justify-center transition-colors">
-        <Loader2 className="w-8 h-8 text-indigo-600 dark:text-indigo-400 animate-spin" />
+      <div className="liquid-screen min-h-screen flex items-center justify-center p-6 transition-colors">
+        <div className="glass-panel-strong rounded-[32px] px-8 py-7 flex items-center gap-4">
+          <Loader2 className="w-8 h-8 text-primary animate-spin" />
+          <div>
+            <p className="glass-kicker">Receipt Scanner</p>
+            <p className="text-sm text-on-surface">Preparing your workspace</p>
+          </div>
+        </div>
       </div>
     );
   }
@@ -65,7 +71,10 @@ export default function App() {
   if (userData.role === 'owner' || userData.role === 'manager') {
     return (
       <>
-        <Toaster position="top-center" />
+        <Toaster
+          position="top-center"
+          toastOptions={{ className: 'glass-toast' }}
+        />
         <CompanyDashboard user={user} userData={userData} />
       </>
     );
@@ -73,9 +82,11 @@ export default function App() {
 
   return (
     <>
-      <Toaster position="top-center" />
+      <Toaster
+        position="top-center"
+        toastOptions={{ className: 'glass-toast' }}
+      />
       <EmployeeDashboard user={user} userData={userData} />
     </>
   );
 }
-

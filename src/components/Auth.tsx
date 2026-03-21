@@ -155,22 +155,25 @@ export function Auth({ onAuthComplete }: AuthProps) {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-950 flex items-center justify-center p-4 transition-colors">
+    <div className="liquid-screen min-h-screen flex items-center justify-center p-4 sm:p-8 transition-colors">
       <motion.div
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
-        className="bg-white dark:bg-gray-900 rounded-2xl shadow-xl p-8 w-full max-w-md border border-gray-100 dark:border-gray-800"
+        className="glass-modal rounded-[32px] p-8 sm:p-10 w-full max-w-md"
       >
         <div className="text-center mb-8">
-          <div className="w-16 h-16 bg-indigo-100 dark:bg-indigo-900/30 text-indigo-600 dark:text-indigo-400 rounded-2xl flex items-center justify-center mx-auto mb-4">
+          <span className="glass-chip px-4 py-2 text-[11px] font-semibold uppercase tracking-[0.28em] text-primary mb-5">
+            Liquid Workspace
+          </span>
+          <div className="w-[4.5rem] h-[4.5rem] glass-panel rounded-[28px] text-primary flex items-center justify-center mx-auto mb-4 shadow-none">
             <Building className="w-8 h-8" />
           </div>
-          <h1 className="text-2xl font-bold text-gray-900 dark:text-white">{t('app.title')}</h1>
-          <p className="text-gray-500 dark:text-gray-400 mt-2">{t('app.subtitle')}</p>
+          <h1 className="text-3xl font-headline font-extrabold text-on-surface">{t('app.title')}</h1>
+          <p className="glass-muted mt-2">{t('app.subtitle')}</p>
         </div>
 
         {error && (
-          <div className="mb-6 p-4 bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-400 rounded-xl text-sm border border-red-100 dark:border-red-900/50">
+          <div className="glass-alert glass-alert-danger mb-6 p-4 text-sm">
             {error}
           </div>
         )}
@@ -186,37 +189,37 @@ export function Auth({ onAuthComplete }: AuthProps) {
                     required
                     value={name}
                     onChange={(e) => setName(e.target.value)}
-                    className="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                    className="glass-input px-4 py-3"
                     placeholder="John Doe"
                   />
                 </div>
               )}
               <div>
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{t('auth.email')}</label>
-                <input
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  className="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
-                  placeholder="you@example.com"
-                />
-              </div>
+                  <input
+                    type="email"
+                    required
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    className="glass-input px-4 py-3"
+                    placeholder="you@example.com"
+                  />
+                </div>
               <div>
                 <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">{t('auth.password')}</label>
-                <input
-                  type="password"
-                  required
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  className="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
-                  placeholder="••••••••"
-                />
-              </div>
+                  <input
+                    type="password"
+                    required
+                    value={password}
+                    onChange={(e) => setPassword(e.target.value)}
+                    className="glass-input px-4 py-3"
+                    placeholder="••••••••"
+                  />
+                </div>
               <button
                 type="submit"
                 disabled={isLoading}
-                className="w-full flex items-center justify-center gap-2 bg-indigo-600 dark:bg-indigo-500 text-white px-6 py-3 rounded-xl font-semibold hover:bg-indigo-700 dark:hover:bg-indigo-600 transition-all disabled:opacity-50"
+                className="glass-button-primary w-full px-6 py-3.5 disabled:opacity-50"
               >
                 {isLoading ? <Loader2 className="w-5 h-5 animate-spin" /> : (isLoginMode ? t('auth.signIn') : t('auth.createAccount'))}
               </button>
@@ -224,17 +227,17 @@ export function Auth({ onAuthComplete }: AuthProps) {
 
             <div className="relative">
               <div className="absolute inset-0 flex items-center">
-                <div className="w-full border-t border-gray-200 dark:border-gray-800"></div>
+                <div className="w-full border-t border-white/40 dark:border-white/10"></div>
               </div>
               <div className="relative flex justify-center text-sm">
-                <span className="px-2 bg-white dark:bg-gray-900 text-gray-500 dark:text-gray-400">{t('auth.orContinueWith')}</span>
+                <span className="px-3 py-1 glass-chip text-xs font-medium text-on-surface-variant">{t('auth.orContinueWith')}</span>
               </div>
             </div>
 
             <button
               onClick={handleGoogleLogin}
               disabled={isLoading}
-              className="w-full flex items-center justify-center gap-3 bg-white dark:bg-gray-800 border-2 border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 px-6 py-3 rounded-xl font-semibold hover:bg-gray-50 dark:hover:bg-gray-700 hover:border-gray-300 dark:hover:border-gray-600 transition-all disabled:opacity-50"
+              className="glass-button w-full px-6 py-3.5 disabled:opacity-50"
             >
               <svg className="w-5 h-5" viewBox="0 0 24 24">
                 <path fill="currentColor" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
@@ -249,7 +252,7 @@ export function Auth({ onAuthComplete }: AuthProps) {
               {isLoginMode ? t('auth.noAccount') : t('auth.hasAccount')}
               <button 
                 onClick={() => setIsLoginMode(!isLoginMode)}
-                className="text-indigo-600 dark:text-indigo-400 font-semibold hover:text-indigo-700 dark:hover:text-indigo-300"
+                className="ml-1 text-primary font-semibold hover:opacity-80"
               >
                 {isLoginMode ? t('auth.signUp') : t('auth.logIn')}
               </button>
@@ -266,7 +269,7 @@ export function Auth({ onAuthComplete }: AuthProps) {
                 required
                 value={companyName}
                 onChange={(e) => setCompanyName(e.target.value)}
-                className="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                className="glass-input px-4 py-3"
                 placeholder="Acme Corp"
               />
             </div>
@@ -277,7 +280,7 @@ export function Auth({ onAuthComplete }: AuthProps) {
               <select
                 value={selectedCountry}
                 onChange={(e) => setSelectedCountry(e.target.value)}
-                className="w-full px-4 py-3 rounded-xl border border-gray-300 dark:border-gray-700 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 bg-white dark:bg-gray-900 text-gray-900 dark:text-white"
+                className="glass-select px-4 py-3"
               >
                 {COUNTRIES.map(c => (
                   <option key={c.code} value={c.code}>{c.name}</option>
@@ -290,7 +293,7 @@ export function Auth({ onAuthComplete }: AuthProps) {
             <button
               type="submit"
               disabled={isLoading || !companyName.trim()}
-              className="w-full flex items-center justify-center gap-2 bg-indigo-600 dark:bg-indigo-500 text-white px-6 py-3 rounded-xl font-semibold hover:bg-indigo-700 dark:hover:bg-indigo-600 transition-all disabled:opacity-50"
+              className="glass-button-primary w-full px-6 py-3.5 disabled:opacity-50"
             >
               {isLoading ? <Loader2 className="w-5 h-5 animate-spin" /> : t('auth.createCompany')}
             </button>

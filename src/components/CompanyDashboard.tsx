@@ -378,9 +378,9 @@ export function CompanyDashboard({ user, userData }: CompanyDashboardProps) {
   const COLORS = ['#4f46e5', '#06b6d4', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#ec4899'];
 
   return (
-    <div className="min-h-screen bg-gray-50 dark:bg-gray-950 text-gray-900 dark:text-gray-100 font-sans pb-safe transition-colors">
-      <header className="bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800 sticky top-0 z-20 pt-safe transition-colors">
-        <div className="px-4 h-14 flex items-center justify-between">
+    <div className="liquid-screen min-h-screen text-gray-900 dark:text-gray-100 font-sans pb-safe transition-colors">
+      <header className="sticky top-4 z-20 pt-safe px-4">
+        <div className="glass-toolbar mx-auto max-w-7xl h-16 flex items-center justify-between rounded-[30px] px-5">
           {isDetailView ? (
             <button onClick={() => setSelectedReceiptId(null)} className="flex items-center gap-1 p-2 -ml-2 text-indigo-600 dark:text-indigo-400 font-medium">
               <ChevronLeft className="w-6 h-6" />
@@ -388,7 +388,7 @@ export function CompanyDashboard({ user, userData }: CompanyDashboardProps) {
             </button>
           ) : (
             <div className="flex items-center gap-2">
-              <div className="p-1.5 bg-indigo-600 rounded-lg text-white">
+              <div className="glass-panel-soft p-1.5 rounded-2xl text-primary shadow-none">
                 <Building className="w-5 h-5" />
               </div>
               <h1 className="text-xl font-bold tracking-tight text-gray-900 dark:text-white">{userData?.role === 'manager' ? 'Manager Dashboard' : t('dashboard.admin')}</h1>
@@ -397,49 +397,49 @@ export function CompanyDashboard({ user, userData }: CompanyDashboardProps) {
           <div className="flex items-center gap-2">
             {!isDetailView && (
               <>
-                <button onClick={() => setIsPricingOpen(true)} className="p-2 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-50 dark:hover:bg-indigo-900/30 rounded-full">
+                <button onClick={() => setIsPricingOpen(true)} className="glass-icon-button text-indigo-600 dark:text-indigo-400">
                   <CreditCard className="w-5 h-5" />
                 </button>
-                <button onClick={() => setIsSettingsOpen(true)} className="p-2 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full">
+                <button onClick={() => setIsSettingsOpen(true)} className="glass-icon-button text-gray-600 dark:text-gray-400">
                   <Settings className="w-5 h-5" />
                 </button>
               </>
             )}
-            <button onClick={() => auth.signOut()} className="p-2 text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800 rounded-full">
+            <button onClick={() => auth.signOut()} className="glass-icon-button text-gray-600 dark:text-gray-400">
               <LogOut className="w-5 h-5" />
             </button>
           </div>
         </div>
         
         {!isDetailView && (
-          <div className="flex px-4 gap-6 border-t border-gray-100 dark:border-gray-800 overflow-x-auto scrollbar-hide">
+          <div className="glass-panel-soft mx-auto mt-3 flex max-w-7xl px-3 gap-2 rounded-[26px] overflow-x-auto scrollbar-hide">
             <button 
               onClick={() => setActiveTab('receipts')}
-              className={`py-3 text-sm font-medium border-b-2 transition-colors whitespace-nowrap ${activeTab === 'receipts' ? 'border-indigo-600 text-indigo-600 dark:border-indigo-400 dark:text-indigo-400' : 'border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300'}`}
+              className={`glass-tab whitespace-nowrap ${activeTab === 'receipts' ? 'glass-tab--active' : ''}`}
             >
               {t('dashboard.expenses')}
             </button>
             <button 
               onClick={() => setActiveTab('approvals')}
-              className={`py-3 text-sm font-medium border-b-2 transition-colors whitespace-nowrap flex items-center gap-1 ${activeTab === 'approvals' ? 'border-indigo-600 text-indigo-600 dark:border-indigo-400 dark:text-indigo-400' : 'border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300'}`}
+              className={`glass-tab whitespace-nowrap flex items-center gap-1 ${activeTab === 'approvals' ? 'glass-tab--active' : ''}`}
             >
               {t('dashboard.approvals')}
               {pendingReceipts.length > 0 && (
-                <span className="bg-red-500 text-white text-[10px] font-bold px-1.5 py-0.5 rounded-full">
+                <span className="glass-badge">
                   {pendingReceipts.length}
                 </span>
               )}
             </button>
             <button 
               onClick={() => setActiveTab('analytics')}
-              className={`py-3 text-sm font-medium border-b-2 transition-colors whitespace-nowrap ${activeTab === 'analytics' ? 'border-indigo-600 text-indigo-600 dark:border-indigo-400 dark:text-indigo-400' : 'border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300'}`}
+              className={`glass-tab whitespace-nowrap ${activeTab === 'analytics' ? 'glass-tab--active' : ''}`}
             >
               {t('dashboard.analytics')}
             </button>
             {userData?.role === 'owner' && (
               <button 
                 onClick={() => setActiveTab('team')}
-                className={`py-3 text-sm font-medium border-b-2 transition-colors whitespace-nowrap ${activeTab === 'team' ? 'border-indigo-600 text-indigo-600 dark:border-indigo-400 dark:text-indigo-400' : 'border-transparent text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-300'}`}
+                className={`glass-tab whitespace-nowrap ${activeTab === 'team' ? 'glass-tab--active' : ''}`}
               >
                 {t('dashboard.team')}
               </button>
@@ -448,17 +448,17 @@ export function CompanyDashboard({ user, userData }: CompanyDashboardProps) {
         )}
       </header>
 
-      <main className="p-4 pb-32">
+      <main className="relative z-10 p-4 pt-7 pb-32 max-w-7xl mx-auto">
         {isDetailView && selectedReceipt ? (
           <motion.div initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }} className="space-y-6">
             {selectedReceipt.status === 'processing' && (
-              <div className="bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-800 p-12 flex flex-col items-center justify-center text-center">
+              <div className="glass-panel rounded-[28px] p-12 flex flex-col items-center justify-center text-center">
                 <Loader2 className="w-8 h-8 text-indigo-600 dark:text-indigo-400 animate-spin mb-4" />
                 <h3 className="text-lg font-medium text-gray-900 dark:text-white">{t('dashboard.analyzing')}</h3>
               </div>
             )}
             {selectedReceipt.status === 'error' && (
-              <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-900/50 rounded-2xl p-8 text-center">
+              <div className="glass-alert glass-alert-danger p-8 text-center">
                 <AlertCircle className="w-12 h-12 text-red-500 dark:text-red-400 mx-auto mb-4" />
                 <h3 className="text-lg font-medium text-red-900 dark:text-red-400">{t('dashboard.analysisFailed')}</h3>
                 <p className="text-red-700 dark:text-red-300 mt-2">{selectedReceipt.error}</p>
@@ -471,7 +471,7 @@ export function CompanyDashboard({ user, userData }: CompanyDashboardProps) {
               />
             )}
             {selectedReceipt.preview && (
-              <div className="bg-white dark:bg-gray-900 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-800 p-4">
+              <div className="glass-image-frame rounded-[28px] p-4">
                 <h3 className="text-sm font-medium text-gray-500 dark:text-gray-400 mb-4">{t('dashboard.originalImage')}</h3>
                 <img 
                   src={selectedReceipt.preview} 
@@ -483,7 +483,7 @@ export function CompanyDashboard({ user, userData }: CompanyDashboardProps) {
             )}
             <button
               onClick={(e) => removeReceipt(selectedReceipt.id, e)}
-              className="w-full flex items-center justify-center gap-2 bg-red-50 text-red-600 px-6 py-3 rounded-xl font-semibold hover:bg-red-100 transition-all"
+              className="glass-button-danger w-full px-6 py-3"
             >
               <Trash2 className="w-5 h-5" /> {t('dashboard.deleteReceipt')}
             </button>
@@ -491,7 +491,7 @@ export function CompanyDashboard({ user, userData }: CompanyDashboardProps) {
         ) : activeTab === 'receipts' ? (
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-6">
             {/* Stats */}
-            <div className="bg-white dark:bg-gray-900 p-6 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-800">
+            <div className="glass-panel p-6 rounded-[28px]">
               <div className="text-sm font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wide">{t('dashboard.totalExpenses')}</div>
               <div className="text-4xl font-bold text-gray-900 dark:text-white mt-1">{currencySymbol}{totalExpenses.toFixed(2)}</div>
             </div>
@@ -505,14 +505,14 @@ export function CompanyDashboard({ user, userData }: CompanyDashboardProps) {
                   placeholder={t('dashboard.searchMerchants')} 
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                  className="glass-input pl-10 pr-4 py-3"
                 />
               </div>
               <div className="flex gap-2 overflow-x-auto pb-2 -mx-4 px-4 scrollbar-hide">
                 <select 
                   value={dateRange} 
                   onChange={(e) => setDateRange(e.target.value)}
-                  className="bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 text-gray-700 dark:text-gray-300 py-2 px-4 rounded-full text-sm font-medium focus:ring-2 focus:ring-indigo-500 outline-none flex-shrink-0"
+                  className="glass-select py-2 px-4 rounded-full text-sm font-medium outline-none flex-shrink-0"
                 >
                   <option value="all">{t('dashboard.allTime')}</option>
                   <option value="thisMonth">{t('dashboard.thisMonth')}</option>
@@ -522,7 +522,7 @@ export function CompanyDashboard({ user, userData }: CompanyDashboardProps) {
                 <select 
                   value={filterEmployee} 
                   onChange={(e) => setFilterEmployee(e.target.value)}
-                  className="bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 text-gray-700 dark:text-gray-300 py-2 px-4 rounded-full text-sm font-medium focus:ring-2 focus:ring-indigo-500 outline-none flex-shrink-0"
+                  className="glass-select py-2 px-4 rounded-full text-sm font-medium outline-none flex-shrink-0"
                 >
                   <option value="all">{t('dashboard.allEmployees')}</option>
                   {employees.filter(e => e.role === 'employee').map(emp => (
@@ -532,7 +532,7 @@ export function CompanyDashboard({ user, userData }: CompanyDashboardProps) {
                 <select 
                   value={filterCategory} 
                   onChange={(e) => setFilterCategory(e.target.value)}
-                  className="bg-white dark:bg-gray-800 border border-gray-300 dark:border-gray-700 text-gray-700 dark:text-gray-300 py-2 px-4 rounded-full text-sm font-medium focus:ring-2 focus:ring-indigo-500 outline-none flex-shrink-0"
+                  className="glass-select py-2 px-4 rounded-full text-sm font-medium outline-none flex-shrink-0"
                 >
                   <option value="all">{t('dashboard.allCategories')}</option>
                   {categories.map((cat: any) => (
@@ -562,7 +562,7 @@ export function CompanyDashboard({ user, userData }: CompanyDashboardProps) {
                   <div 
                     key={receipt.id} 
                     onClick={() => setSelectedReceiptId(receipt.id)}
-                    className="bg-white dark:bg-gray-900 p-4 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 flex justify-between items-center cursor-pointer active:scale-[0.98] transition-all"
+                    className="glass-list-item p-4 rounded-[24px] flex justify-between items-center cursor-pointer active:scale-[0.98] transition-all"
                   >
                     <div>
                       <p className="font-bold text-gray-900 dark:text-white">{receipt.merchant || 'Unknown'}</p>
@@ -607,7 +607,7 @@ export function CompanyDashboard({ user, userData }: CompanyDashboardProps) {
                   <div 
                     key={receipt.id} 
                     onClick={() => setSelectedReceiptId(receipt.id)}
-                    className="bg-white dark:bg-gray-900 p-4 rounded-2xl shadow-sm border border-gray-100 dark:border-gray-800 cursor-pointer active:scale-[0.98] transition-all"
+                    className="glass-list-item p-4 rounded-[24px] cursor-pointer active:scale-[0.98] transition-all"
                   >
                     <div className="flex justify-between items-start mb-4">
                       <div>
@@ -626,13 +626,13 @@ export function CompanyDashboard({ user, userData }: CompanyDashboardProps) {
                     <div className="flex gap-2 mt-4 pt-4 border-t border-gray-100 dark:border-gray-800">
                       <button
                         onClick={(e) => handleApprove(receipt.id, e)}
-                        className="flex-1 bg-green-600 hover:bg-green-700 text-white py-2 rounded-xl font-medium transition-colors flex items-center justify-center gap-2"
+                        className="glass-button-primary flex-1 py-2"
                       >
                         <CheckCircle2 className="w-4 h-4" /> {t('dashboard.approve')}
                       </button>
                       <button
                         onClick={(e) => handleReject(receipt.id, e)}
-                        className="flex-1 bg-red-50 hover:bg-red-100 dark:bg-red-900/20 dark:hover:bg-red-900/40 text-red-600 dark:text-red-400 py-2 rounded-xl font-medium transition-colors flex items-center justify-center gap-2"
+                        className="glass-button-danger flex-1 py-2"
                       >
                         <XCircle className="w-4 h-4" /> {t('dashboard.reject')}
                       </button>
@@ -650,7 +650,7 @@ export function CompanyDashboard({ user, userData }: CompanyDashboardProps) {
             
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
               {/* Expenses Over Time */}
-              <div className="bg-white dark:bg-gray-900 p-6 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-800 col-span-1 lg:col-span-2">
+              <div className="glass-panel glass-chart p-6 rounded-[28px] col-span-1 lg:col-span-2">
                 <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-6">{t('dashboard.expensesOverTime')}</h3>
                 <div className="h-72">
                   <ResponsiveContainer width="100%" height="100%">
@@ -670,7 +670,7 @@ export function CompanyDashboard({ user, userData }: CompanyDashboardProps) {
               </div>
 
               {/* Expenses by Category */}
-              <div className="bg-white dark:bg-gray-900 p-6 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-800">
+              <div className="glass-panel glass-chart p-6 rounded-[28px]">
                 <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-6">{t('dashboard.byCategory')}</h3>
                 <div className="h-64">
                   <ResponsiveContainer width="100%" height="100%">
@@ -699,7 +699,7 @@ export function CompanyDashboard({ user, userData }: CompanyDashboardProps) {
               </div>
 
               {/* Expenses by Employee */}
-              <div className="bg-white dark:bg-gray-900 p-6 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-800">
+              <div className="glass-panel glass-chart p-6 rounded-[28px]">
                 <h3 className="text-lg font-semibold text-gray-900 dark:text-white mb-6">{t('dashboard.byEmployee')}</h3>
                 <div className="h-64">
                   <ResponsiveContainer width="100%" height="100%">
@@ -722,7 +722,7 @@ export function CompanyDashboard({ user, userData }: CompanyDashboardProps) {
         ) : (
           <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="space-y-8">
             {/* Invite Form */}
-            <div className="bg-white dark:bg-gray-900 p-6 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-800">
+            <div className="glass-panel p-6 rounded-[28px]">
               <h3 className="font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
                 <Mail className="w-5 h-5 text-indigo-600 dark:text-indigo-400" /> {t('dashboard.inviteEmployee')}
               </h3>
@@ -733,12 +733,12 @@ export function CompanyDashboard({ user, userData }: CompanyDashboardProps) {
                   placeholder={t('dashboard.employeeEmailPlaceholder')} 
                   value={newInviteEmail}
                   onChange={(e) => setNewInviteEmail(e.target.value)}
-                  className="flex-1 px-4 py-2 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                  className="glass-input flex-1 px-4 py-2"
                 />
                 <select
                   value={newInviteRole}
                   onChange={(e) => setNewInviteRole(e.target.value)}
-                  className="px-4 py-2 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500"
+                  className="glass-select px-4 py-2"
                 >
                   <option value="employee">Employee</option>
                   <option value="manager">Manager</option>
@@ -746,7 +746,7 @@ export function CompanyDashboard({ user, userData }: CompanyDashboardProps) {
                 <button 
                   type="submit" 
                   disabled={isInviting || !newInviteEmail}
-                  className="bg-indigo-600 text-white px-4 py-2 rounded-xl font-medium hover:bg-indigo-700 disabled:opacity-50 flex items-center gap-2"
+                  className="glass-button-primary px-4 py-2 disabled:opacity-50"
                 >
                   <Plus className="w-4 h-4" /> {t('dashboard.add')}
                 </button>
@@ -760,7 +760,7 @@ export function CompanyDashboard({ user, userData }: CompanyDashboardProps) {
               </h3>
               <div className="space-y-2">
                 {employees.map(emp => (
-                  <div key={emp.id} className="bg-white dark:bg-gray-900 p-4 rounded-xl shadow-sm border border-gray-100 dark:border-gray-800 flex justify-between items-center">
+                  <div key={emp.id} className="glass-list-item p-4 rounded-[24px] flex justify-between items-center">
                     <div>
                       <p className="font-medium text-gray-900 dark:text-white">{emp.name}</p>
                       <p className="text-sm text-gray-500 dark:text-gray-400">{emp.email}</p>
@@ -790,11 +790,11 @@ export function CompanyDashboard({ user, userData }: CompanyDashboardProps) {
                 <h3 className="font-semibold text-gray-900 dark:text-white mb-3">{t('dashboard.pendingInvitations')}</h3>
                 <div className="space-y-2">
                   {invitations.map(inv => (
-                    <div key={inv.id} className="bg-white dark:bg-gray-900 p-4 rounded-xl shadow-sm border border-gray-100 dark:border-gray-800 flex justify-between items-center">
+                    <div key={inv.id} className="glass-list-item p-4 rounded-[24px] flex justify-between items-center">
                       <p className="text-sm text-gray-600 dark:text-gray-400">{inv.email}</p>
                       <button 
                         onClick={() => cancelInvite(inv.id)}
-                        className="p-2 text-red-400 hover:text-red-600 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-lg transition-colors"
+                        className="glass-icon-button text-red-400 hover:text-red-600"
                       >
                         <Trash2 className="w-4 h-4" />
                       </button>

@@ -146,18 +146,18 @@ export function SettingsModal({ isOpen, onClose, userRole, company }: SettingsMo
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/50 backdrop-blur-sm">
+      <div className="glass-scrim fixed inset-0 z-50 flex items-center justify-center p-4">
         <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           exit={{ opacity: 0, scale: 0.95 }}
-          className="bg-white dark:bg-gray-900 rounded-2xl shadow-xl w-full max-w-md overflow-hidden border border-gray-200 dark:border-gray-800"
+          className="glass-modal rounded-[30px] w-full max-w-md overflow-hidden"
         >
-          <div className="flex items-center justify-between p-6 border-b border-gray-100 dark:border-gray-800">
-            <h2 className="text-xl font-bold text-gray-900 dark:text-white">{t('settings.title')}</h2>
+          <div className="flex items-center justify-between p-6 border-b border-white/30 dark:border-white/10">
+            <h2 className="text-xl font-headline font-bold text-gray-900 dark:text-white">{t('settings.title')}</h2>
             <button
               onClick={onClose}
-              className="p-2 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 rounded-full hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+              className="glass-icon-button text-gray-400 hover:text-gray-600 dark:hover:text-gray-300"
             >
               <X className="w-5 h-5" />
             </button>
@@ -170,10 +170,10 @@ export function SettingsModal({ isOpen, onClose, userRole, company }: SettingsMo
               <div className="grid grid-cols-3 gap-3">
                 <button
                   onClick={() => setTheme('light')}
-                  className={`flex flex-col items-center justify-center p-4 rounded-xl border-2 transition-all ${
+                  className={`flex flex-col items-center justify-center p-4 rounded-[24px] border transition-all ${
                     theme === 'light'
-                      ? 'border-indigo-600 bg-indigo-50 text-indigo-600 dark:bg-indigo-900/20 dark:border-indigo-500 dark:text-indigo-400'
-                      : 'border-gray-200 bg-white text-gray-600 hover:border-indigo-200 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:hover:border-gray-600'
+                      ? 'glass-panel-soft border-primary text-primary'
+                      : 'glass-button text-gray-600 dark:text-gray-400'
                   }`}
                 >
                   <Sun className="w-6 h-6 mb-2" />
@@ -181,10 +181,10 @@ export function SettingsModal({ isOpen, onClose, userRole, company }: SettingsMo
                 </button>
                 <button
                   onClick={() => setTheme('dark')}
-                  className={`flex flex-col items-center justify-center p-4 rounded-xl border-2 transition-all ${
+                  className={`flex flex-col items-center justify-center p-4 rounded-[24px] border transition-all ${
                     theme === 'dark'
-                      ? 'border-indigo-600 bg-indigo-50 text-indigo-600 dark:bg-indigo-900/20 dark:border-indigo-500 dark:text-indigo-400'
-                      : 'border-gray-200 bg-white text-gray-600 hover:border-indigo-200 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:hover:border-gray-600'
+                      ? 'glass-panel-soft border-primary text-primary'
+                      : 'glass-button text-gray-600 dark:text-gray-400'
                   }`}
                 >
                   <Moon className="w-6 h-6 mb-2" />
@@ -192,10 +192,10 @@ export function SettingsModal({ isOpen, onClose, userRole, company }: SettingsMo
                 </button>
                 <button
                   onClick={() => setTheme('system')}
-                  className={`flex flex-col items-center justify-center p-4 rounded-xl border-2 transition-all ${
+                  className={`flex flex-col items-center justify-center p-4 rounded-[24px] border transition-all ${
                     theme === 'system'
-                      ? 'border-indigo-600 bg-indigo-50 text-indigo-600 dark:bg-indigo-900/20 dark:border-indigo-500 dark:text-indigo-400'
-                      : 'border-gray-200 bg-white text-gray-600 hover:border-indigo-200 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-400 dark:hover:border-gray-600'
+                      ? 'glass-panel-soft border-primary text-primary'
+                      : 'glass-button text-gray-600 dark:text-gray-400'
                   }`}
                 >
                   <Monitor className="w-6 h-6 mb-2" />
@@ -212,7 +212,7 @@ export function SettingsModal({ isOpen, onClose, userRole, company }: SettingsMo
                 <select
                   value={language}
                   onChange={(e) => setLanguage(e.target.value as Language)}
-                  className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 appearance-none"
+                  className="glass-select w-full pl-10 pr-4 py-3 appearance-none"
                 >
                   {LANGUAGES.map((lang) => (
                     <option key={lang.code} value={lang.code}>
@@ -237,7 +237,7 @@ export function SettingsModal({ isOpen, onClose, userRole, company }: SettingsMo
                   <select
                     value={company.currency || 'USD'}
                     onChange={(e) => handleCurrencyChange(e.target.value as Currency)}
-                    className="w-full pl-10 pr-4 py-3 rounded-xl border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 appearance-none"
+                    className="glass-select w-full pl-10 pr-4 py-3 appearance-none"
                   >
                     {CURRENCIES.map((curr) => (
                       <option key={curr.code} value={curr.code}>
@@ -256,7 +256,7 @@ export function SettingsModal({ isOpen, onClose, userRole, company }: SettingsMo
 
             {/* Custom Categories */}
             {userRole === 'owner' && company && (
-              <div className="space-y-4 pt-6 border-t border-gray-100 dark:border-gray-800">
+              <div className="space-y-4 pt-6 border-t border-white/30 dark:border-white/10">
                 <h3 className="text-sm font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wide flex items-center gap-2">
                   <Tag className="w-4 h-4" /> Custom Categories
                 </h3>
@@ -266,19 +266,19 @@ export function SettingsModal({ isOpen, onClose, userRole, company }: SettingsMo
                     value={newCategory}
                     onChange={(e) => setNewCategory(e.target.value)}
                     placeholder="New category name"
-                    className="flex-1 px-3 py-2 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500"
+                    className="glass-input flex-1 px-3 py-2"
                     onKeyDown={(e) => e.key === 'Enter' && handleAddCategory()}
                   />
                   <button
                     onClick={handleAddCategory}
-                    className="p-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg transition-colors"
+                    className="glass-button-primary p-2 rounded-2xl"
                   >
                     <Plus className="w-5 h-5" />
                   </button>
                 </div>
                 <div className="flex flex-wrap gap-2">
                   {(company.categories || ['Travel', 'Meals', 'Office Supplies', 'Software', 'Other']).map((cat: string) => (
-                    <span key={cat} className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-gray-100 dark:bg-gray-800 text-sm text-gray-700 dark:text-gray-300">
+                    <span key={cat} className="glass-chip inline-flex items-center gap-1 px-3 py-1 text-sm text-gray-700 dark:text-gray-300">
                       {cat}
                       <button onClick={() => handleRemoveCategory(cat)} className="text-gray-400 hover:text-red-500">
                         <X className="w-3 h-3" />
@@ -291,7 +291,7 @@ export function SettingsModal({ isOpen, onClose, userRole, company }: SettingsMo
 
             {/* Mileage Rate */}
             {userRole === 'owner' && company && (
-              <div className="space-y-4 pt-6 border-t border-gray-100 dark:border-gray-800">
+              <div className="space-y-4 pt-6 border-t border-white/30 dark:border-white/10">
                 <h3 className="text-sm font-medium text-gray-500 dark:text-gray-400 uppercase tracking-wide flex items-center gap-2">
                   <Navigation className="w-4 h-4" /> Mileage Reimbursement Rate
                 </h3>
@@ -303,13 +303,13 @@ export function SettingsModal({ isOpen, onClose, userRole, company }: SettingsMo
                       step="0.01"
                       value={mileageRate}
                       onChange={(e) => setMileageRate(parseFloat(e.target.value))}
-                      className="w-full pl-8 pr-4 py-2 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 text-gray-900 dark:text-white focus:ring-2 focus:ring-indigo-500"
+                      className="glass-input w-full pl-8 pr-4 py-2"
                     />
                   </div>
                   <span className="text-gray-500 dark:text-gray-400 text-sm">per mile/km</span>
                   <button
                     onClick={handleUpdateMileageRate}
-                    className="px-4 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg transition-colors text-sm font-medium"
+                    className="glass-button-primary px-4 py-2 text-sm"
                   >
                     Save
                   </button>
@@ -319,18 +319,18 @@ export function SettingsModal({ isOpen, onClose, userRole, company }: SettingsMo
 
             {/* Danger Zone */}
             {userRole === 'owner' && (
-              <div className="space-y-4 pt-6 border-t border-gray-100 dark:border-gray-800">
+              <div className="space-y-4 pt-6 border-t border-white/30 dark:border-white/10">
                 <h3 className="text-sm font-medium text-red-500 uppercase tracking-wide flex items-center gap-2">
                   <AlertTriangle className="w-4 h-4" /> {t('settings.dangerZone')}
                 </h3>
-                <div className="bg-red-50 dark:bg-red-900/10 border border-red-100 dark:border-red-900/30 rounded-xl p-4">
+                <div className="glass-alert glass-alert-danger rounded-[24px] p-4">
                   <p className="text-sm text-red-800 dark:text-red-400 mb-4">
                     {t('settings.deleteAllUsersDesc')}
                   </p>
                   <button
                     onClick={handleDeleteAllUsers}
                     disabled={isDeleting}
-                    className="w-full flex items-center justify-center gap-2 bg-red-600 hover:bg-red-700 text-white px-4 py-2.5 rounded-lg font-medium transition-colors disabled:opacity-50"
+                    className="glass-button-danger w-full px-4 py-2.5 disabled:opacity-50"
                   >
                     {isDeleting ? (
                       <span className="animate-pulse">{t('settings.deleting')}</span>

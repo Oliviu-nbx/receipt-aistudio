@@ -72,7 +72,7 @@ export function ReceiptDisplay({ data, isLoading, onSave, currencySymbol = '$' }
       <motion.div
         initial={{ opacity: 0, scale: 0.95 }}
         animate={{ opacity: 1, scale: 1 }}
-        className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-900/50 rounded-xl p-6 flex items-start gap-4"
+        className="glass-alert glass-alert-danger p-6 flex items-start gap-4"
       >
         <AlertCircle className="w-6 h-6 text-red-500 dark:text-red-400 flex-shrink-0 mt-1" />
         <div>
@@ -87,13 +87,13 @@ export function ReceiptDisplay({ data, isLoading, onSave, currencySymbol = '$' }
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      className="bg-surface-container-lowest rounded-xl shadow-sm border border-outline-variant/20 overflow-hidden relative group transition-colors"
+      className="glass-panel rounded-[28px] overflow-hidden relative group transition-colors"
     >
       {/* Edit Toggle */}
       {!isEditing && onSave && (
         <button
           onClick={() => setIsEditing(true)}
-          className="absolute top-4 right-4 p-2 text-secondary hover:text-primary hover:bg-primary/10 rounded-lg transition-colors opacity-0 group-hover:opacity-100 z-10"
+          className="glass-icon-button absolute top-4 right-4 opacity-0 group-hover:opacity-100 z-10"
           title={t('receipt.editReceipt')}
         >
           <span className="material-symbols-outlined text-xl">edit</span>
@@ -101,7 +101,7 @@ export function ReceiptDisplay({ data, isLoading, onSave, currencySymbol = '$' }
       )}
 
       {/* Header */}
-      <div className="bg-surface-container-low p-6">
+      <div className="glass-panel-soft p-6 rounded-none border-0 shadow-none">
         {isEditing ? (
           <div className="space-y-4">
             <div className="flex justify-between items-start gap-4">
@@ -197,7 +197,7 @@ export function ReceiptDisplay({ data, isLoading, onSave, currencySymbol = '$' }
               )}
             </div>
             {data.summary && (
-              <div className="mt-4 p-4 bg-surface-container rounded-lg text-sm text-on-surface-variant border-l-2 border-primary">
+              <div className="glass-panel-soft mt-4 p-4 rounded-2xl text-sm text-on-surface-variant border-l-2 border-primary shadow-none">
                 {data.summary}
               </div>
             )}
@@ -213,9 +213,9 @@ export function ReceiptDisplay({ data, isLoading, onSave, currencySymbol = '$' }
             {t('receipt.items')} ({editedData.items?.length || 0})
           </h3>
           {isEditing && (
-            <button 
+            <button
               onClick={addItem}
-              className="text-xs flex items-center gap-1 text-primary hover:text-primary-container font-bold uppercase tracking-wider"
+              className="glass-chip px-3 py-1.5 text-xs flex items-center gap-1 text-primary font-bold uppercase tracking-wider"
             >
               <span className="material-symbols-outlined text-sm">add</span> {t('receipt.addItem')}
             </button>
@@ -227,7 +227,7 @@ export function ReceiptDisplay({ data, isLoading, onSave, currencySymbol = '$' }
             editedData.items.map((item, index) => (
               <div 
                 key={index} 
-                className={`flex justify-between items-center py-3 border-b border-outline-variant/10 last:border-0 ${!isEditing && 'hover:bg-surface-container-low px-3 -mx-3 rounded-lg transition-colors'}`}
+                className={`flex justify-between items-center py-3 border-b border-outline-variant/10 last:border-0 ${!isEditing && 'hover:bg-white/30 dark:hover:bg-white/5 px-3 -mx-3 rounded-2xl transition-colors'}`}
               >
                 {isEditing ? (
                   <div className="flex items-center gap-3 w-full">
@@ -245,9 +245,9 @@ export function ReceiptDisplay({ data, isLoading, onSave, currencySymbol = '$' }
                       className="w-24 px-0 py-1 bg-transparent border-0 border-b border-outline-variant text-on-surface text-sm focus:ring-0 focus:border-primary text-right font-mono"
                       placeholder={t('receipt.price')}
                     />
-                    <button 
+                    <button
                       onClick={() => deleteItem(index)}
-                      className="p-1.5 text-error hover:bg-error-container rounded-md transition-colors"
+                      className="glass-icon-button p-1.5 min-w-0 min-h-0 w-8 h-8 text-error"
                     >
                       <span className="material-symbols-outlined text-sm">delete</span>
                     </button>
@@ -272,14 +272,14 @@ export function ReceiptDisplay({ data, isLoading, onSave, currencySymbol = '$' }
           <div className="mt-8 flex justify-end gap-3 pt-6 border-t border-outline-variant/20">
             <button
               onClick={handleCancel}
-              className="px-5 py-2.5 text-secondary hover:bg-surface-container-low rounded-lg font-bold text-sm flex items-center gap-2 transition-colors"
+              className="glass-button px-5 py-2.5 text-secondary text-sm"
             >
               <span className="material-symbols-outlined text-sm">close</span>
               {t('receipt.cancel')}
             </button>
             <button
               onClick={handleSave}
-              className="px-5 py-2.5 bg-primary text-on-primary hover:bg-primary-container rounded-lg font-bold text-sm flex items-center gap-2 shadow-sm transition-colors"
+              className="glass-button-primary px-5 py-2.5 text-sm"
             >
               <span className="material-symbols-outlined text-sm">save</span>
               {t('receipt.saveChanges')}
